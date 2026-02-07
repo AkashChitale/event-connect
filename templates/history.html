@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+    <div class="container">
+        <h2 class="text-center mb-5">My Event Registration History</h2>
+        {% if events %}
+            <div class="row">
+                {% for event in events %}
+                    <div class="col-md-4 mb-4">
+                        <div class="card h-100">
+                            <div class="card-body" style="text-align: left;">
+                                <h5 class="card-title" style="text-align: center; color: pink;">{{ event.EventName }}</h5>
+                                <p class="card-text" style="text-align: center;"><small class="text-muted">{{ event.StartDate }} to {{ event.EndDate }}</small></p>
+                                <p class="card-text"><strong>Time:</strong> {{ event.startTime }} - {{ event.endTime }}</p>
+                                <p class="card-text"><strong>Venue:</strong> {{ event.VenueName }}</p>
+
+
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <h3 class="text-center" style="color: red">You have no registered events in your history!</h3>
+        {% endif %}
+    </div>
+{% endblock %}

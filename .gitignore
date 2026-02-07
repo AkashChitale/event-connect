@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+lib/
+lib64/
+bin/
+include/
+
+# Distribution and packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Specific to Flask/IDE
+.idea/  # JetBrains IDEs (PyCharm, etc.)
+.vscode/ # VS Code settings/workspace files
+.DS_Store # macOS specific files
+.coverage* # Coverage reports
+htmlcov/ # HTML coverage reports
+.tox/ # tox (test automation)
+.env # Environment variables file (contains sensitive info)
+instance/ # Flask instance folder for config that shouldn't be committed
+
+# Flask-specific build/cache files
+app.wsgi
+*.log
+npm-debug.log*
+
+# Pipenv lock file (recommend including in version control, but optional)
+# Pipfile.lock 
+
+# Database files (if using SQLite, for example)
+*.db
+*.sqlite3

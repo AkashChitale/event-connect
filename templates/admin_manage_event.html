@@ -1,0 +1,102 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Manage Events
+{% endblock %}
+
+{% block main %}
+
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+        {% for event in events %}
+            <div class="col">
+                <div class="card h-100 d-flex flex-column">
+                    <img src="{{url_for('static', filename= event.CategoryID~'.jpg')}}" class="card-img-top img-fluid" alt="freepick">
+                    <div class="card-body">
+                        <h5 class="card-title">{{event.EventName}}</h5>
+                        <p class="card-text">{{event.Description}}</p>
+
+                        <a class="btn btn-primary register">Register</a>
+
+                    </div>
+
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <div class="d-flex justify-content-center">
+        <div class=" col-lg-4 col-md-8 col-12 container mt-5 mx-auto form-container border border-primary rounded-5 p-3">
+            <h2 class="text-center mb-4 mt-3">Add Event</h2>
+            <form action="/admin/events" method="POST">
+                <div class="mb-3">
+                    <input type="text" id="event-name" name="event_name" class="form-control" placeholder="Event Name" required>
+                </div>
+
+                <div class="mb-3">
+                    <textarea id="description" name="description" class="form-control" placeholder="Description" rows="3" required></textarea>
+                </div>
+
+                <div class="mb-3">
+                    <select id="category" name="category" class="form-select" required>
+                        <option value="" disabled selected>Category</option>
+                        {% for category in categories %}
+                            <option value="{{category.CategoryID}}">{{category.CategoryName}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" id="start-date" name="start_date" class="form-control" required placeholder="Start Date">
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" id="end-date" name="end_date" class="form-control" required placeholder="End Date">
+                </div>
+
+                <div class="mb-3">
+                    <div class="d-flex">
+                        <input type="text" id="start-time" name="start_time" class="form-control me-2" required placeholder="Start Time">
+                        <input type="text" id="end-time" name="end_time" class="form-control" required placeholder="End Time">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <select id="venue" name="venue" class="form-select" required>
+                        <option value="" disabled selected>Venue</option>
+                        {% for venue in venues %}
+                            <option value="{{venue.VenueID}}">{{venue.VenueName}}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-50 mb-3">Add Event</button>
+
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.querySelectorAll(".register").forEach(function(button) {
+            button.addEventListener("click", function() {
+                alert("Cannot register as Admin!");
+            });
+        });
+
+
+        function changeInputType(inputId, newType, initialType) {
+            let inputField = document.getElementById(inputId);
+            inputField.addEventListener('focus', function() {
+                inputField.type = newType;
+            });
+            inputField.addEventListener('blur', function() {
+                inputField.type = initialType;
+            });
+        }
+
+        changeInputType("start-date", "date", "text");
+        changeInputType("end-date", "date", "text");
+        changeInputType("start-time", "time", "text");
+        changeInputType("end-time", "time", "text");
+    </script>
+
+{% endblock %}

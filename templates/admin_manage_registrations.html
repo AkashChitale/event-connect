@@ -1,0 +1,52 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Manage Registrations
+{% endblock %}
+
+{% block main %}
+    <div class="container">
+        <h2 class="mb-5">Manage Registrations</h2>
+
+        <form method="POST" class="mb-5">
+            <div class="mb-3">
+                <label for="event_id" class="form-label">Select Event</label>
+                <select id="event_id" name="event_id" class="form-select" onchange="this.form.submit()">
+                    <option value="" disabled selected>Select an event</option>
+                    {% for event in events %}
+                        <option value="{{ event.EventID }}">{{ event.EventName }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </form>
+
+        {% if registrations %}
+            <h2 style="text-align: center; color: blue; margin-bottom: 40px;">{{selected_event}}</h2>
+            <div class="table-responsive">
+                <table class="table table-striped table-hover">
+                    <thead class="table-info">
+                        <tr>
+                            <th scope="col">Registration No.</th>
+                            <th scope="col">User Name</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Registration Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for registration in registrations %}
+                            <tr>
+                                <th scope="row">{{ loop.index }}</th>
+                                <td>{{ registration.username }}</td>
+                                <td>{{ registration.ContactEmail }}</td>
+                                <td>{{ registration.RegistrationDate }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p>No registrations found for the selected event.</p>
+        {% endif %}
+    </div>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Event Registration
+{% endblock %}
+
+{% block main %}
+    <div class="container mt-3">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-4">
+                <div class="card border border-primary shadow-lg">
+                    <div class="card-body" style="text-align: left;">
+                        <h2 class="card-title text-center mb-3">Event Registration</h2>
+                        <div class="mb-3">
+                            <h4 style="text-align: center; color: red; margin-bottom: 20px">{{ event[0]["EventName"] }}</h4>
+                            <p><strong>Description:</strong>{{ event[0]["Description"] }}</p>
+                            <p><strong>Date:</strong> {{ event[0]["StartDate"] }} to {{ event[0]["EndDate"] }}</p>
+                            <p><strong>Time:</strong> {{ event[0]["startTime"] }} - {{ event[0]["endTime"] }}</p>
+                            <p><strong>Venue:</strong> {{venue[0]["VenueName"] }}</p>
+                            <p><strong>Location:</strong> {{ venue[0]["Location"] }}</p>
+                        </div>
+                        <form action="/event/register" method="POST">
+                            <input type="hidden" name="event_id" value="{{ event[0]['EventID'] }}">
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email address:</label>
+                                <input type="email" autofocus class="form-control" id="email" name="email" value="{{ userEmail[0]['email'] }}" style=" text-align: left;" required>
+                            </div>
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-block">Register</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}

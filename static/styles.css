@@ -1,0 +1,53 @@
+nav .navbar-brand
+{
+    font-family: "Playwrite NG Modern", cursive;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    font-style: normal;
+    font-size: 35px;
+}
+
+nav .navbar-brand .red
+{
+    color: #ea433b;
+}
+
+@media screen and (max-width: 600px) {
+    nav .navbar-brand {
+      font-size: 25px;
+    }
+  }
+
+nv .brand-font
+{
+    font-family: "Playwrite NG Modern", cursive;
+    font-optical-sizing: auto;
+    font-weight: <weight>;
+    font-style: normal;
+}
+
+.mr{
+    margin-right: 4px;
+}
+
+.ml{
+    margin-left: 4px;
+}
+
+
+.card-footer {
+    background-color: transparent;
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-body .btn-primary {
+    margin-top: auto;
+    margin-left: 25%;
+    margin-right: 25%;
+
+}

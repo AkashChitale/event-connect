@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Apology
+{% endblock %}
+
+{% block main %}
+<!-- https://memegen.link/ -->
+<!-- https://cdn.pixabay.com/photo/2021/09/20/19/10/error-6641731_1280.png -->
+    <img alt="{{ top }}" class="border img-fluid" src="https://api.memegen.link/images/custom/{{ top | urlencode }}/{{ bottom | urlencode }}.jpg?background=https://cdn.pixabay.com/photo/2021/09/20/19/10/error-6641731_1280.png" title="{{ top }}">
+{% endblock %}
